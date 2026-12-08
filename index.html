@@ -2765,6 +2765,11 @@ var R = (function () {
     if (c >= 0xAC00 && c <= 0xD7A3) return word + ((c - 0xAC00) % 28 ? '이' : '가');
     return word + '이';
   }
+  function withEun(word) {
+    var c = word.charCodeAt(word.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return word + ((c - 0xAC00) % 28 ? '은' : '는');
+    return word + '은';
+  }
   /* ============================ 초보자 안내 ============================ */
   function plainAspect(id) { return ASPECT_PLAIN[id] || null; }
   function guideHTML(kind) {
@@ -3023,7 +3028,7 @@ var R = (function () {
     if (hits.length) {
       var h0 = hits[0], tp0 = trans.planets[h0.t], np0 = natal.planets[h0.n];
       s.push('<section class="card"><h3 class="h3">오늘의 한 줄 <span class="h3__sub">가장 강한 자극</span></h3>');
-      s.push('<p class="lead-line">오늘의 주인공은 <b>하늘의 ' + planetKo(tp0.id) + ' ' + h0.asp.name + ' 내 ' + planetKo(np0.id) + '</b>(오브 ' + f1(h0.orb) + '°)입니다. ' + esc(TRANSIT_FEEL[tp0.id]) + '</p>');
+      s.push('<p class="lead-line">오늘의 주인공은 <b>하늘의 ' + planetKo(tp0.id) + ' ' + h0.asp.name + ' 내 ' + (tp0.id === np0.id ? '원래 ' : '') + planetKo(np0.id) + '</b>(오브 ' + f1(h0.orb) + '°)입니다. ' + esc(TRANSIT_FEEL[tp0.id]) + '</p>');
       s.push('<p class="note">' + esc(NATAL_AREA[np0.id]) + ' 쪽에서 일어나는 일이라, 하루 중 그 장면이 유난히 크게 느껴질 수 있습니다.</p>');
       s.push('</section>');
     }
@@ -3037,12 +3042,12 @@ var R = (function () {
       s.push('<li class="tr tr--' + it.asp.tone + '">');
       s.push('<div class="tr__head"><span class="tr__g">' + sym(planetSym(tp.id)) + ' ' + sym(it.asp.sym) + ' ' + sym(planetSym(np.id)) + '</span>' +
         '<b>트랜짓 ' + planetKo(tp.id) + ' ' + it.asp.name + ' 네이탈 ' + planetKo(np.id) + '</b><span class="orb">오브 ' + f1(it.orb) + '°</span></div>');
-      s.push('<p class="tr__facts">하늘의 ' + planetKo(tp.id) + '는 ' + ts.sign.ko + ' ' + ts.short + ', 네이탈 ' + planetKo(np.id) + '는 ' + ns.sign.ko + ' ' + ns.short + ' · ' + houseName(np.house) + ' 자리.</p>');
+      s.push('<p class="tr__facts">하늘의 ' + withEun(planetKo(tp.id)) + ' ' + ts.sign.ko + ' ' + ts.short + ', 네이탈 ' + withEun(planetKo(np.id)) + ' ' + ns.sign.ko + ' ' + ns.short + ' · ' + houseName(np.house) + ' 자리.</p>');
       s.push('<ul class="ev ev--tight">');
       s.push('<li><i>오늘의 공기</i> ' + esc(TRANSIT_FEEL[tp.id]) + '</li>');
       s.push('<li><i>닿는 곳</i> ' + esc(NATAL_AREA[np.id]) + ' · 내 ' + houseName(np.house) + '(' + esc(HOUSES[np.house - 1].field) + ')에서 벌어집니다.</li>');
-      s.push('<li><i>모양</i> ' + esc(ASPECT_FEEL[it.asp.id] || '') + '</li>');
-      s.push('<li><i>오늘 할 일</i> ' + esc(TRANSIT_DO[tp.id]) + ' ' + esc(ASPECT_TIP[it.asp.id] || '') + '</li>');
+      s.push('<li><i>각도의 결</i> ' + esc((ASPECT_PLAIN[it.asp.id] || {}).plain || it.asp.name) + ' — 하늘의 ' + planetKo(tp.id) + ' ↔ 내 ' + (tp.id === np.id ? '원래 ' : '') + planetKo(np.id) + ' · ' + it.asp.angle + '°. ' + esc(ASPECT_FEEL[it.asp.id] || '') + '</li>');
+      s.push('<li><i>오늘 할 일</i> ' + esc(TRANSIT_DO[tp.id]) + (h === 0 ? ' ' + esc(ASPECT_TIP[it.asp.id] || '') : '') + '</li>');
       s.push('</ul>');
       s.push('</li>');
     }
