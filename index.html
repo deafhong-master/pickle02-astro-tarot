@@ -2760,6 +2760,11 @@ var R = (function () {
     return '';
   }
 
+  function withI(word) {
+    var c = word.charCodeAt(word.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return word + ((c - 0xAC00) % 28 ? '이' : '가');
+    return word + '이';
+  }
   /* ============================ 초보자 안내 ============================ */
   function plainAspect(id) { return ASPECT_PLAIN[id] || null; }
   function guideHTML(kind) {
@@ -3090,8 +3095,8 @@ var R = (function () {
     var ekeys = ['fire', 'earth', 'air', 'water'];
     for (var e = 0; e < 4; e++) {
       var ka = balA.el[ekeys[e]] / balA.total, kb = balB.el[ekeys[e]] / balB.total;
-      if (ka > 0.2 && kb > 0.2) { elScore += 6; elNotes.push('둘 다 ' + ELEMS[ekeys[e]].ko + '이 두터움 — 같은 언어로 통합니다'); }
-      else if ((ka > 0.25 && kb < 0.1) || (kb > 0.25 && ka < 0.1)) { elScore -= 3; elNotes.push(ELEMS[ekeys[e]].ko + '이 한쪽에만 몰림 — 그 영역은 서로 이해하기 어렵습니다'); }
+      if (ka > 0.2 && kb > 0.2) { elScore += 6; elNotes.push('둘 다 ' + withI(ELEMS[ekeys[e]].ko) + ' 두터움 — 같은 언어로 통합니다'); }
+      else if ((ka > 0.25 && kb < 0.1) || (kb > 0.25 && ka < 0.1)) { elScore -= 3; elNotes.push(withI(ELEMS[ekeys[e]].ko) + ' 한쪽에만 몰림 — 그 영역은 서로 이해하기 어렵습니다'); }
     }
     var compat = { 'fire-air': 6, 'earth-water': 6, 'fire-water': -4, 'earth-air': -3, 'fire-earth': 2, 'air-water': 1 };
     var topA = maxKey(balA.el), topB = maxKey(balB.el);
@@ -3443,6 +3448,12 @@ var TAROT = (function () {
     return s.join('');
   }
   function esc(x) { return R.esc(x); }
+  /* 받침에 맞춰 이/가 */
+  function withI(word) {
+    var c = word.charCodeAt(word.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return word + ((c - 0xAC00) % 28 ? '이' : '가');
+    return word + '이';
+  }
 
   function synthHTML(cards, spread, opts) {
     var major = 0, rev = 0, el = { fire: 0, earth: 0, air: 0, water: 0 }, suits = {};
@@ -3464,13 +3475,13 @@ var TAROT = (function () {
     s.push('<section class="card"><p class="kicker">SYNTHESIS · 전체 종합</p>');
     s.push('<h3 class="h3">한 줄 결론</h3>');
     var head = (major * 2 >= n ? '인생의 큰 장면이 걸린 리딩' : '일상의 구체적인 사건을 다루는 리딩') + '입니다. ';
-    head += ELEMS[elTop].ko + '이 가장 많아 ' + ELEMS[elTop].line + '이 결론을 끌고 가고, ';
+    head += withI(ELEMS[elTop].ko) + ' 가장 많아 ' + ELEMS[elTop].line + '이 결론을 끌고 가고, ';
     head += rev === 0 ? '모든 카드가 정방향이라 흐름이 곧게 열려 있습니다.' : rev * 2 > n ? '역방향이 많아 겉으로 보이는 것과 실제 속이 다릅니다.' : '한두 장이 막혀 있어 그 자리만 따로 보면 플립니다.';
     s.push('<p class="lead-line">' + esc(head) + '</p>');
     s.push('<ul class="ev">');
     s.push('<li><i>구성</i> 메이저 ' + major + '장 · 마이너 ' + (n - major) + '장 — ' + (major * 2 >= n ? '큰 국면이 걸려 있습니다. 세부보다 방향이 중요합니다.' : '일상의 구체적인 사건 쪽입니다. 작은 선택이 결과를 바꿉니다.') + '</li>');
-    s.push('<li><i>원소</i> 불 ' + el.fire + ' · 흙 ' + el.earth + ' · 공기 ' + el.air + ' · 물 ' + el.water + ' — ' + ELEMS[elTop].ko + '이 ' + el[elTop] + '장으로 가장 많아 ' + ELEMS[elTop].line + '이 결론을 끌고 갑니다.' + (elKeys.filter(function (k) { return el[k] === el[elTop]; }).length > 1 ? ' 다만 공동 1위라 두 결이 번갈아 나옵니다.' : '') + '</li>');
-    if (zeros.length) s.push('<li><i>빈 원소</i> ' + zeros.map(function (k) { return ELEMS[k].ko; }).join(' · ') + '이 한 장도 없습니다 — ' + ELEMS[zeros[0]].tone + '은 이번 리딩에서 빠져 있습니다. 그 부분은 의식적으로 챙겨야 합니다.</li>');
+    s.push('<li><i>원소</i> 불 ' + el.fire + ' · 흙 ' + el.earth + ' · 공기 ' + el.air + ' · 물 ' + el.water + ' — ' + withI(ELEMS[elTop].ko) + ' ' + el[elTop] + '장으로 가장 많아 ' + ELEMS[elTop].line + '이 결론을 끌고 갑니다.' + (elKeys.filter(function (k) { return el[k] === el[elTop]; }).length > 1 ? ' 다만 공동 1위라 두 결이 번갈아 나옵니다.' : '') + '</li>');
+    if (zeros.length && n >= 3) s.push('<li><i>빈 원소</i> ' + zeros.map(function (k) { return ELEMS[k].ko; }).join(' · ') + '이 한 장도 없습니다 — ' + ELEMS[zeros[0]].tone + '은 이번 리딩에서 빠져 있습니다. 그 부분은 의식적으로 챙겨야 합니다.</li>');
     s.push('<li><i>방향</i> 정방향 ' + (n - rev) + '장 · 역방향 ' + rev + '장 — ' + (rev === 0 ? '모두 정방향이라 흐름이 곧게 열려 있습니다.' : rev * 2 > n ? '역방향이 많아 겉으로 드러난 것과 실제 상황이 다릅니다. 서두르지 마세요.' : '한두 장이 막혀 있습니다. 그 자리의 카드가 가리키는 부분을 먼저 확인하세요.') + '</li>');
     var suitKeys = Object.keys(suits);
     if (suitKeys.length) {
@@ -3481,13 +3492,18 @@ var TAROT = (function () {
     s.push('</ul>');
 
     /* 이야기 아크 */
-    s.push('<h4 class="g4">이야기로 이으면</h4><ol class="arc">');
-    for (var a = 0; a < n; a++) {
-      var ca = BYID[cards[a].id], pa = posName(spread, a, opts.frame);
-      s.push('<li><b>' + pa.ko + '</b> <span class="arc__c">' + esc(ca.ko) + (cards[a].rev ? ' (역)' : '') + '</span><p>' + esc(cards[a].rev ? ca.kwR : ca.kw) + ' — ' + esc(pa.line) + '.</p></li>');
+    if (n === 1) {
+      s.push('<h4 class="g4">한 장 리딩이라</h4>');
+      s.push('<p class="rd-mean">카드가 한 장이므로 앞뒤 흐름 대신 오늘의 결 하나만 봅니다. 위 문장 중 “지금 내 상황에 가장 가까운 한 줄”을 골라 오늘의 기준으로 삼으세요.</p>');
+    } else {
+      s.push('<h4 class="g4">이야기로 이으면</h4><ol class="arc">');
+      for (var a = 0; a < n; a++) {
+        var ca = BYID[cards[a].id], pa = posName(spread, a, opts.frame);
+        s.push('<li><b>' + pa.ko + '</b> <span class="arc__c">' + esc(ca.ko) + (cards[a].rev ? ' (역)' : '') + '</span><p>' + esc(cards[a].rev ? ca.kwR : ca.kw) + ' — ' + esc(pa.line) + '.</p></li>');
+      }
+      s.push('</ol>');
+      s.push('<p class="rd-mean">이야기로 이으면 <b>' + esc(first.ko) + '</b>의 “' + esc(cards[0].rev ? first.kwR : first.kw) + '”에서 시작해, 마지막 <b>' + esc(last.ko) + '</b>의 “' + esc(lastD.rev ? last.kwR : last.kw) + '”로 착지하는 흐름입니다. 중간 카드가 그 사이에서 무엇이 바뀌는지를 알려줍니다.</p>');
     }
-    s.push('</ol>');
-    s.push('<p class="rd-mean">이야기로 이으면 <b>' + esc(first.ko) + '</b>의 “' + esc(cards[0].rev ? first.kwR : first.kw) + '”에서 시작해, 마지막 <b>' + esc(last.ko) + '</b>의 “' + esc(lastD.rev ? last.kwR : last.kw) + '”로 착지하는 흐름입니다. 중간 카드가 그 사이에서 무엇이 바뀌는지를 알려줍니다.</p>');
     s.push('<ul class="ev">');
     s.push('<li><i>결론</i> 마지막 카드 ' + esc(last.ko) + '(' + (lastD.rev ? '역방향' : '정방향') + ')가 「' + esc(lastPos.ko) + '」 자리에 놓였습니다 — 키워드 “' + esc(lastD.rev ? last.kwR : last.kw) + '”. 위 풀이 중 이 키워드가 실제로 보이는지부터 확인하세요.</li>');
     if (lastDet) s.push('<li><i>마지막 자리</i> ' + esc(lastDet.t[opts.topic] || lastDet.t.all) + '</li>');
