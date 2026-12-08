@@ -3036,9 +3036,13 @@ var R = (function () {
     s.push('<section class="card"><h3 class="h3">오늘 활성화된 각도 <span class="h3__sub">' + hits.length + '개 · 영향 큰 순</span></h3>');
     if (!hits.length) s.push('<p class="note">오늘은 네이탈 주요 지점에 정확히 걸리는 각도가 없습니다. 큰 자극 없이 하루가 무난하게 흐르는 편입니다. 위의 달 자리 문장만 참고해도 충분합니다.</p>');
     s.push('<ol class="tr-list">');
+    var feelShown = {};
     for (var h = 0; h < hits.length; h++) {
       var it = hits[h], tp = trans.planets[it.t], np = natal.planets[it.n];
       var ts = inSign(tp.lon), ns = inSign(np.lon);
+      var feel = ASPECT_FEEL[it.asp.id] || '';
+      if (feelShown[it.asp.id]) feel = '같은 결이 ' + esc(NATAL_AREA[np.id].split(' — ')[0]) + ' 쪽에 한 번 더 걸립니다.';
+      else feelShown[it.asp.id] = 1;
       s.push('<li class="tr tr--' + it.asp.tone + '">');
       s.push('<div class="tr__head"><span class="tr__g">' + sym(planetSym(tp.id)) + ' ' + sym(it.asp.sym) + ' ' + sym(planetSym(np.id)) + '</span>' +
         '<b>트랜짓 ' + planetKo(tp.id) + ' ' + it.asp.name + ' 네이탈 ' + planetKo(np.id) + '</b><span class="orb">오브 ' + f1(it.orb) + '°</span></div>');
@@ -3046,7 +3050,7 @@ var R = (function () {
       s.push('<ul class="ev ev--tight">');
       s.push('<li><i>오늘의 공기</i> ' + esc(TRANSIT_FEEL[tp.id]) + '</li>');
       s.push('<li><i>닿는 곳</i> ' + esc(NATAL_AREA[np.id]) + ' · 내 ' + houseName(np.house) + '(' + esc(HOUSES[np.house - 1].field) + ')에서 벌어집니다.</li>');
-      s.push('<li><i>각도의 결</i> ' + esc((ASPECT_PLAIN[it.asp.id] || {}).plain || it.asp.name) + ' — 하늘의 ' + planetKo(tp.id) + ' ↔ 내 ' + (tp.id === np.id ? '원래 ' : '') + planetKo(np.id) + ' · ' + it.asp.angle + '°. ' + esc(ASPECT_FEEL[it.asp.id] || '') + '</li>');
+      s.push('<li><i>각도의 결</i> ' + esc((ASPECT_PLAIN[it.asp.id] || {}).plain || it.asp.name) + ' — 하늘의 ' + planetKo(tp.id) + ' ↔ 내 ' + (tp.id === np.id ? '원래 ' : '') + planetKo(np.id) + ' · ' + it.asp.angle + '°. ' + feel + '</li>');
       s.push('<li><i>오늘 할 일</i> ' + esc(TRANSIT_DO[tp.id]) + (h === 0 ? ' ' + esc(ASPECT_TIP[it.asp.id] || '') : '') + '</li>');
       s.push('</ul>');
       s.push('</li>');
