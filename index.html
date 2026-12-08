@@ -2823,6 +2823,7 @@ var R = (function () {
         s.push('<li><b>' + (order[a] === 'tri' ? '삼분(120°)' : order[a] === 'sex' ? '육분(60°)' : order[a] === 'sq' ? '사분(90°)' : order[a] === 'opp' ? '대립(180°)' : order[a] === 'conj' ? '합(0°)' : '퀸컨스(150°)') + '</b><span>' + esc(ap.plain) + '</span><p>' + esc(ap.how) + '</p></li>');
       }
       s.push('</ul>');
+      s.push('<p class="guide__foot">천왕성·해왕성·명왕성은 같은 또래끼리 비슷한 자리에 있는 “세대 행성”입니다. 개인차는 그 행성이 놓인 하우스(방)에서 갈립니다. 역행(R) 표시는 그 힘이 지금 안쪽으로 향한다는 뜻이지 나쁜 표시가 아닙니다.</p>');
       s.push('<p class="guide__foot">점성술은 운명을 정하는 표가 아니라, 타고난 기질과 반복되는 습관을 알아보는 지도입니다. 재미와 자기 이해를 위한 풀이로 읽어 주세요.</p>');
     }
     if (kind === 'draw' || kind === 'deck') {
@@ -3481,7 +3482,7 @@ var TAROT = (function () {
     s.push('<ul class="ev">');
     s.push('<li><i>구성</i> 메이저 ' + major + '장 · 마이너 ' + (n - major) + '장 — ' + (major * 2 >= n ? '큰 국면이 걸려 있습니다. 세부보다 방향이 중요합니다.' : '일상의 구체적인 사건 쪽입니다. 작은 선택이 결과를 바꿉니다.') + '</li>');
     s.push('<li><i>원소</i> 불 ' + el.fire + ' · 흙 ' + el.earth + ' · 공기 ' + el.air + ' · 물 ' + el.water + ' — ' + withI(ELEMS[elTop].ko) + ' ' + el[elTop] + '장으로 가장 많아 ' + ELEMS[elTop].line + '이 결론을 끌고 갑니다.' + (elKeys.filter(function (k) { return el[k] === el[elTop]; }).length > 1 ? ' 다만 공동 1위라 두 결이 번갈아 나옵니다.' : '') + '</li>');
-    if (zeros.length && n >= 3) s.push('<li><i>빈 원소</i> ' + zeros.map(function (k) { return ELEMS[k].ko; }).join(' · ') + '이 한 장도 없습니다 — ' + ELEMS[zeros[0]].tone + '은 이번 리딩에서 빠져 있습니다. 그 부분은 의식적으로 챙겨야 합니다.</li>');
+    if (zeros.length && n >= 3) s.push('<li><i>빈 원소</i> ' + withI(zeros.map(function (k) { return ELEMS[k].ko; }).join(' · ')) + ' 한 장도 없습니다 — ' + ELEMS[zeros[0]].tone + '은 이번 리딩에서 빠져 있습니다. 그 부분은 의식적으로 챙겨야 합니다.</li>');
     s.push('<li><i>방향</i> 정방향 ' + (n - rev) + '장 · 역방향 ' + rev + '장 — ' + (rev === 0 ? '모두 정방향이라 흐름이 곧게 열려 있습니다.' : rev * 2 > n ? '역방향이 많아 겉으로 드러난 것과 실제 상황이 다릅니다. 서두르지 마세요.' : '한두 장이 막혀 있습니다. 그 자리의 카드가 가리키는 부분을 먼저 확인하세요.') + '</li>');
     var suitKeys = Object.keys(suits);
     if (suitKeys.length) {
@@ -3502,7 +3503,7 @@ var TAROT = (function () {
         s.push('<li><b>' + pa.ko + '</b> <span class="arc__c">' + esc(ca.ko) + (cards[a].rev ? ' (역)' : '') + '</span><p>' + esc(cards[a].rev ? ca.kwR : ca.kw) + ' — ' + esc(pa.line) + '.</p></li>');
       }
       s.push('</ol>');
-      s.push('<p class="rd-mean">이야기로 이으면 <b>' + esc(first.ko) + '</b>의 “' + esc(cards[0].rev ? first.kwR : first.kw) + '”에서 시작해, 마지막 <b>' + esc(last.ko) + '</b>의 “' + esc(lastD.rev ? last.kwR : last.kw) + '”로 착지하는 흐름입니다. 중간 카드가 그 사이에서 무엇이 바뀌는지를 알려줍니다.</p>');
+      s.push('<p class="rd-mean">이야기로 이으면 <b>' + esc(first.ko) + '</b>의 “' + esc(cards[0].rev ? first.kwR : first.kw) + '”에서 출발해, 마지막 <b>' + esc(last.ko) + '</b>의 “' + esc(lastD.rev ? last.kwR : last.kw) + '”에 도착하는 흐름입니다. 중간 카드가 그 사이에서 무엇이 바뀌는지를 알려줍니다.</p>');
     }
     s.push('<ul class="ev">');
     s.push('<li><i>결론</i> 마지막 카드 ' + esc(last.ko) + '(' + (lastD.rev ? '역방향' : '정방향') + ')가 「' + esc(lastPos.ko) + '」 자리에 놓였습니다 — 키워드 “' + esc(lastD.rev ? last.kwR : last.kw) + '”. 위 풀이 중 이 키워드가 실제로 보이는지부터 확인하세요.</li>');
