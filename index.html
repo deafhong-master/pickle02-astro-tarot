@@ -3515,7 +3515,7 @@ var TAROT = (function () {
       s.push('<p class="rd-mean">이야기로 이으면 <b>' + esc(first.ko) + '</b>의 “' + esc(cards[0].rev ? first.kwR : first.kw) + '”에서 출발해, 마지막 <b>' + esc(last.ko) + '</b>의 “' + esc(lastD.rev ? last.kwR : last.kw) + '”에 도착하는 흐름입니다. 중간 카드가 그 사이에서 무엇이 바뀌는지를 알려줍니다.</p>');
     }
     s.push('<ul class="ev">');
-    s.push('<li><i>결론</i> 마지막 카드 ' + esc(last.ko) + '(' + (lastD.rev ? '역방향' : '정방향') + ')가 「' + esc(lastPos.ko) + '」 자리에 놓였습니다 — 키워드 “' + esc(lastD.rev ? last.kwR : last.kw) + '”. 위 풀이 중 이 키워드가 실제로 보이는지부터 확인하세요.</li>');
+    s.push('<li><i>결론</i> 마지막 카드 ' + esc(last.ko) + '(' + (lastD.rev ? '역방향' : '정방향') + ') — 「' + esc(lastPos.ko) + '」 자리에 놓였습니다. 키워드 “' + esc(lastD.rev ? last.kwR : last.kw) + '”. 위 풀이 중 이 키워드가 실제로 보이는지부터 확인하세요.</li>');
     if (lastDet) s.push('<li><i>마지막 자리</i> ' + esc(lastDet.t[opts.topic] || lastDet.t.all) + '</li>');
     s.push('</ul>');
     if (lastDet) s.push('<div class="rd-part rd-part--tip"><h4>오늘의 한 동작</h4><p>' + esc(lastDet.tip) + '</p></div>');
